@@ -46,21 +46,6 @@ export const mdxComponents = {
   File,
   Files,
   Folder,
-  Steps: ({ ...props }: React.ComponentProps<"div">) => (
-    <div
-      className="[&>h3]:step steps mb-12 [counter-reset:step] *:[h3]:first:mt-0!"
-      {...props}
-    />
-  ),
-  Step: ({ className, ...props }: React.ComponentProps<"h3">) => (
-    <h3
-      className={cn(
-        "font-heading mt-8 scroll-m-32 text-xl font-medium tracking-tight",
-        className
-      )}
-      {...props}
-    />
-  ),
   FeatureCard: ({
     icon: Icon,
     title,

@@ -12,9 +12,12 @@ import { cn } from "@/lib/utils"
 
 export function CodeCollapsibleWrapper({
   className,
+  navTriggerClassName,
   children,
   ...props
-}: React.ComponentProps<typeof Collapsible>) {
+}: React.ComponentProps<typeof Collapsible> & {
+  navTriggerClassName?: string
+}) {
   const [isOpened, setIsOpened] = React.useState(false)
 
   return (
@@ -25,7 +28,12 @@ export function CodeCollapsibleWrapper({
       {...props}
     >
       <CollapsibleTrigger asChild>
-        <div className="absolute top-1.5 right-9 z-10 flex items-center">
+        <div
+          className={cn(
+            "absolute top-1.5 right-9 z-10 flex items-center",
+            navTriggerClassName
+          )}
+        >
           <Button
             variant="ghost"
             size="sm"

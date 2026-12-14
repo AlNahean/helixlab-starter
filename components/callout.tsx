@@ -8,7 +8,7 @@ export const Callout = ({
   className,
   variant = "default",
   ...props
-}: React.ComponentProps<typeof Alert> & {
+}: Omit<React.ComponentProps<typeof Alert>, "variant"> & {
   icon?: React.ReactNode
   variant?: "default" | "info" | "warning"
 }) => (
