@@ -1,0 +1,237 @@
+---
+title: MDX Components Showcase
+description: A reference page demonstrating all available MDX components and markdown elements in helixlab-starter.
+---
+
+## Typography & Markdown
+
+Standard markdown elements are styled automatically:
+
+- **Bold text**, *italic text*, ~~strikethrough~~, and `inline code`.
+- [Internal link](/docs) and [external link](https://helixlab.com).
+
+> This is a blockquote. Use it to highlight important notes or quotes.
+
+### Table
+
+| Component | Purpose | Category |
+| :--- | :--- | :--- |
+| `Callout` | Highlighted info or warning box | Docs |
+| `CodeCollapsibleWrapper` | Collapsible long code blocks | Code |
+| `Steps` / `Step` | Numbered step-by-step guides | Docs |
+| `Files` / `Folder` / `File` | Directory tree | Docs |
+| `Accordion` | Collapsible FAQ or details | UI |
+| `Tabs` | Switchable content panels | UI |
+
+---
+
+## Callout & Alert
+
+<Callout>
+  This is a **Callout** component. Great for tips, prerequisites, or important notes.
+</Callout>
+
+<Callout variant="info">
+  **Recommended for new projects:** This is an **info** Callout (`variant="info"`).
+</Callout>
+
+<Callout variant="warning">
+  **Heads up:** This is a **warning** Callout (`variant="warning"`).
+</Callout>
+
+<Alert className="mt-4">
+  <AlertTitle>Alert Title</AlertTitle>
+  <AlertDescription>
+    This is an **Alert** component with a title and description.
+  </AlertDescription>
+</Alert>
+
+---
+
+## Steps
+
+<Steps>
+
+<Step>Install dependencies</Step>
+
+Run the install command in your project root:
+
+```bash
+bun install
+```
+
+<Step>Start the development server</Step>
+
+Launch the Next.js dev server:
+
+```bash
+bun run dev
+```
+
+</Steps>
+
+---
+
+## File Tree
+
+<Files>
+  <Folder name="app">
+    <Folder name="(app)">
+      <File name="layout.tsx" />
+      <File name="page.tsx" />
+    </Folder>
+  </Folder>
+  <Folder name="registry">
+    <File name="registry.json" />
+  </Folder>
+  <File name="mdx-components.tsx" />
+</Files>
+
+---
+
+## Code Blocks (Line Numbers, Diff, Collapsible)
+
+### With Line Numbers
+
+```tsx showLineNumbers title="app/api/chat/route.ts"
+import { NextResponse } from "next/server"
+
+export async function GET() {
+  return NextResponse.json({ status: "ok" })
+}
+```
+
+### Diff Highlighting
+
+```diff
+- import { clsx } from "clsx"
+- import { twMerge } from "tailwind-merge"
++ import { cn } from "@/lib/utils"
+```
+
+### Collapsible Code Block
+
+<CodeCollapsibleWrapper>
+
+```css title="app/globals.css"
+@import "tailwindcss";
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+}
+```
+
+</CodeCollapsibleWrapper>
+
+---
+
+## Accordion
+
+<Accordion type="single" collapsible className="w-full">
+  <AccordionItem value="item-1">
+    <AccordionTrigger>What is helixlab-starter?</AccordionTrigger>
+    <AccordionContent>
+      A standalone Next.js component registry and documentation starter.
+    </AccordionContent>
+  </AccordionItem>
+  <AccordionItem value="item-2">
+    <AccordionTrigger>How do I add a new component?</AccordionTrigger>
+    <AccordionContent>
+      Add your component under <code>registry/</code>, register it in <code>registry.json</code>, and document it in <code>content/docs/</code>.
+    </AccordionContent>
+  </AccordionItem>
+</Accordion>
+
+---
+
+## Tabs
+
+<Tabs defaultValue="preview" className="mt-4">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="usage">Usage</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview" className="rounded-lg border p-4">
+    <Button>Click me</Button>
+  </TabsContent>
+  <TabsContent value="usage">
+```tsx
+import { Button } from "@/components/ui/button"
+
+export function Example() {
+  return <Button>Click me</Button>
+}
+```
+  </TabsContent>
+</Tabs>
+
+---
+
+## LinkedCard
+
+<div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
+  <LinkedCard href="/docs">
+    <p className="font-medium">Documentation</p>
+    <p className="text-muted-foreground text-sm">Back to docs overview</p>
+  </LinkedCard>
+  <LinkedCard href="/docs/installation">
+    <p className="font-medium">Installation</p>
+    <p className="text-muted-foreground text-sm">Setup &amp; CLI guide</p>
+  </LinkedCard>
+</div>
+
+---
+
+## CodeBlockCommand
+
+```bash
+npx shadcn@latest add button
+```
+
+---
+
+## CodeTabs
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add card
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+```tsx
+import { Card } from "@/components/ui/card"
+```
+
+</TabsContent>
+
+</CodeTabs>
+
+---
+
+## ComponentsList
+
+<ComponentsList />
