@@ -45,7 +45,7 @@
 2. **Install dependencies**:
 
 ```bash
-pnpm install
+bun install
 ```
 
 3. **Replace the placeholder component** at `registry/new-york/your-component.tsx`
@@ -55,13 +55,13 @@ pnpm install
 5. **Build the registry**:
 
 ```bash
-pnpm registry:build
+bun run registry:build
 ```
 
 6. **Start development**:
 
 ```bash
-pnpm dev
+bun run dev
 ```
 
 7. **Deploy** and share your component!
@@ -88,9 +88,9 @@ npx shadcn@latest add https://your-domain.com/r/your-component.json
 
 ## Scripts
 
-- `pnpm dev` - Start development server
+- `bun run dev` - Start development server
 - `pnpm build` - Build for production
-- `pnpm registry:build` - Rebuild the component registry
+- `bun run registry:build` - Rebuild the component registry
 
 ## License
 
