@@ -5,7 +5,7 @@ export type PackageManager = "npm" | "yarn" | "pnpm" | "bun";
 
 const packageManagerAtom = atomWithStorage<PackageManager>(
   "package-manager",
-  "pnpm"
+  "bun"
 );
 
 export const usePackageManager = () => useAtom(packageManagerAtom);

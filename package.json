@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "pnpm registry:build && next build",
+    "build": "bun run registry:build && next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
     "registry:build": "shadcn build registry.json --output ./public/r",
